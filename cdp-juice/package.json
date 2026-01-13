@@ -1,0 +1,19 @@
+{
+    "name": "cdp-helpers",
+    "version": "1.0.0",
+    "description": "Basic helpers for Chrome DevTools Protocol (CDP)",
+    "main": "src/cdp/connection.js",
+    "type": "module",
+    "scripts": {
+        "test": "echo \"No tests specified\" && exit 0"
+    },
+    "keywords": [
+        "chrome",
+        "cdp",
+        "devtools",
+        "protocol",
+        "automation"
+    ],
+    "author": "",
+    "license": "MIT"
+}
