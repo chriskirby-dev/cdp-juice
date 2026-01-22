@@ -1,0 +1,305 @@
+{
+  "name": "assurance-wireless.json",
+  "description": "Login with TOTP 2FA authentication",
+  "actions": [
+    {
+      "action": "navigate",
+      "params": {
+        "url": "https://github.com/login"
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 2000
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "selector": {
+          "selector": "#login_field"
+        },
+        "text": "myusername"
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "selector": {
+          "selector": "#password"
+        },
+        "text": "mypassword"
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": {
+          "selector": "input[type='submit']"
+        }
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 3000
+      }
+    },
+    {
+      "action": "2fa-auth",
+      "params": {
+        "mode": "generate",
+        "secret": "JBSWY3DPEHPK3PXP",
+        "targetInput": {
+          "selector": "#app_totp"
+        },
+        "autoSubmit": false,
+        "storeCode": "totpCode"
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 500
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": {
+          "selector": "button",
+          "text": "Verify",
+          "match": "contains"
+        }
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 2000
+      }
+    }
+  ],
+  "steps": [
+    {
+      "action": "navigate",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 0,
+        "url": "https://myaccount.assurancewireless.com/login/start",
+        "waitForLoad": true,
+        "timeout": 30000
+      },
+      "label": "Open Assurance Wireless"
+    },
+    {
+      "action": "fillInput",
+      "params": {
+        "context": "main",
+        "beforeDelay": 1000,
+        "afterDelay": 1000,
+        "selector": "#field-phone-number-section-customer-phoneNumber",
+        "text": "{{assurance-wireless.phone}}",
+        "clear": false,
+        "pressEnter": false,
+        "delay": 150
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": "button[data-analytics-click-usemodalname=\"\"]",
+        "x": 301,
+        "y": 402
+      }
+    },
+    {
+      "action": "fillInput",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 0,
+        "selector": "#field-pin-section-customer-pin",
+        "text": "{{assurance-wireless.pin}}",
+        "clear": true,
+        "pressEnter": false,
+        "delay": 150
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": "button[data-analytics-click-usemodalname=\"\"]",
+        "x": 176,
+        "y": 575
+      }
+    },
+    {
+      "action": "sms-verification",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 0,
+        "imapHost": "imap.gmail.com",
+        "imapPort": 993,
+        "email": "digicatchall@gmail.com",
+        "password": "rulstuxmpykahkfv",
+        "smsFromRegex": ".*",
+        "codePattern": "\\b\\d{6}\\b",
+        "targetInput": "#field-otp-section-otp-code",
+        "autoSubmit": false,
+        "submitDelay": 500,
+        "timeout": 300,
+        "pollInterval": 5,
+        "storeCode": "{{assurance-wireless.otp}}",
+        "label": "Assurance Wireless OTP"
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 0,
+        "selector": "button.tdds-button.tdds-button--primary",
+        "button": "left",
+        "clickCount": 1,
+        "delay": 100,
+        "waitForEvent": false,
+        "label": ""
+      }
+    },
+    {
+      "action": "navigate",
+      "params": {
+        "context": "main",
+        "beforeDelay": 500,
+        "afterDelay": 0,
+        "url": "https://myaccount.assurancewireless.com/my-account/settings",
+        "waitForLoad": true,
+        "timeout": 30000,
+        "label": "Goto Settings"
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 0,
+        "selector": "#mobileNumberBlade",
+        "button": "left",
+        "clickCount": 1,
+        "delay": 100,
+        "waitForEvent": false,
+        "label": ""
+      }
+    },
+    {
+      "action": "mutateDom",
+      "params": {
+        "context": "main",
+        "beforeDelay": 2000,
+        "afterDelay": 0,
+        "selector": "#mobileNumberSection button.btncart-dark",
+        "operation": "removeAttribute",
+        "attribute": "disabled",
+        "property": "",
+        "value": "",
+        "className": "",
+        "html": "",
+        "text": "",
+        "label": ""
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 0,
+        "selector": "#mobileNumberSection button.btncart-dark",
+        "button": "left",
+        "clickCount": 1,
+        "delay": 100,
+        "timeout": 15000,
+        "waitForEvent": false,
+        "label": ""
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 500,
+        "selector": "#next-cta-id",
+        "button": "left",
+        "clickCount": 1,
+        "delay": 100,
+        "timeout": 15000,
+        "waitForEvent": false,
+        "label": ""
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 500,
+        "selector": "#next-cta-id",
+        "button": "left",
+        "clickCount": 1,
+        "delay": 100,
+        "timeout": 15000,
+        "waitForEvent": false,
+        "label": ""
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 500,
+        "selector": "#next-cta",
+        "button": "left",
+        "clickCount": 1,
+        "delay": 100,
+        "timeout": 15000,
+        "waitForEvent": false,
+        "label": ""
+      }
+    },
+    {
+      "action": "email-wait",
+      "params": {
+        "context": "main",
+        "beforeDelay": 0,
+        "afterDelay": 0,
+        "imapHost": "imap.gmail.com",
+        "imapPort": 993,
+        "email": "digicatchall@gmail.com",
+        "password": "rulstuxmpykahkfv",
+        "subjectRegex": "SMS",
+        "fromRegex": "digicatchall@gmail.com",
+        "bodyRegex": "Welcome to Assurance Wireless",
+        "bodyExtractRegex": "phone number is (\\\\d{10,11})",
+        "storeExtracted": "phone",
+        "saveToDataSource": "assurance-wireless",
+        "dataSourceField": "phone",
+        "timeout": 300,
+        "pollInterval": 5,
+        "markAsRead": false,
+        "storeBody": "",
+        "label": ""
+      }
+    }
+  ],
+  "displayName": "Assurance Wireless",
+  "browserWidth": 1280,
+  "browserHeight": 720
+}

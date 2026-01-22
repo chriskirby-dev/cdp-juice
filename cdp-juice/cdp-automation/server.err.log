@@ -1,0 +1,54 @@
+Error: listen EADDRINUSE: address already in use :::3001
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at app.listen (D:\ChromeDevProtocol\cdp-juice\cdp-automation\node_modules\express\lib\application.js:635:24)
+    at Object.<anonymous> (D:\ChromeDevProtocol\cdp-juice\cdp-automation\server.js:782:5)
+    at Module._compile (node:internal/modules/cjs/loader:1738:14)
+    at Object..js (node:internal/modules/cjs/loader:1871:10)
+    at Module.load (node:internal/modules/cjs/loader:1470:32)
+    at Module._load (node:internal/modules/cjs/loader:1290:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+TypeError: app.get(...).then is not a function
+    at Object.<anonymous> (D:\ChromeDevProtocol\cdp-juice\cdp-automation\server.js:229:4)
+    at Module._compile (node:internal/modules/cjs/loader:1738:14)
+    at Object..js (node:internal/modules/cjs/loader:1871:10)
+    at Module.load (node:internal/modules/cjs/loader:1470:32)
+    at Module._load (node:internal/modules/cjs/loader:1290:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:238:24)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+TypeError: context.target.unhook is not a function
+    at Timeout._onTimeout (D:\ChromeDevProtocol\cdp-juice\cdp-automation\actions\navigateAction.js:78:44)
+    at listOnTimeout (node:internal/timers:608:17)
+    at process.processTimers (node:internal/timers:543:7)
+TypeError: context.target.unhook is not a function
+    at Timeout._onTimeout (D:\ChromeDevProtocol\cdp-juice\cdp-automation\actions\navigateAction.js:78:44)
+    at listOnTimeout (node:internal/timers:608:17)
+    at process.processTimers (node:internal/timers:543:7)
+TypeError: context.target.unhook is not a function
+    at Timeout._onTimeout (D:\ChromeDevProtocol\cdp-juice\cdp-automation\actions\navigateAction.js:78:44)
+    at listOnTimeout (node:internal/timers:608:17)
+    at process.processTimers (node:internal/timers:543:7)
+TypeError: context.target.unhook is not a function
+    at Timeout._onTimeout (D:\ChromeDevProtocol\cdp-juice\cdp-automation\actions\navigateAction.js:78:44)
+    at listOnTimeout (node:internal/timers:608:17)
+    at process.processTimers (node:internal/timers:543:7)
+Error: listen EADDRINUSE: address already in use :::3001
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at app.listen (D:\ChromeDevProtocol\cdp-juice\cdp-automation\node_modules\express\lib\application.js:635:24)
+    at Object.<anonymous> (D:\ChromeDevProtocol\cdp-juice\cdp-automation\server.js:1241:5)
+    at Module._compile (node:internal/modules/cjs/loader:1738:14)
+    at Object..js (node:internal/modules/cjs/loader:1871:10)
+    at Module.load (node:internal/modules/cjs/loader:1470:32)
+    at Module._load (node:internal/modules/cjs/loader:1290:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+Error: listen EADDRINUSE: address already in use :::3001
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at app.listen (D:\ChromeDevProtocol\cdp-juice\cdp-automation\node_modules\express\lib\application.js:635:24)
+    at file:///D:/ChromeDevProtocol/cdp-juice/cdp-automation/server.js:1245:5

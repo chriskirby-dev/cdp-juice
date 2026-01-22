@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Visual Feedback Demo Page</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 800px;
+                margin: 50px auto;
+                padding: 20px;
+            }
+
+            .demo-section {
+                margin: 30px 0;
+                padding: 20px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+            }
+
+            button {
+                padding: 10px 20px;
+                margin: 5px;
+                cursor: pointer;
+                background: #1976d2;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                font-size: 14px;
+            }
+
+            button:hover {
+                background: #1565c0;
+            }
+
+            input {
+                padding: 10px;
+                margin: 5px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                font-size: 14px;
+                width: 300px;
+            }
+
+            .card {
+                display: inline-block;
+                padding: 20px;
+                margin: 10px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: box-shadow 0.2s;
+            }
+
+            .card:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Visual Feedback Demo Page</h1>
+        <p>This page is designed to test the visual feedback overlay system. Run automation against it to see cursor
+            movements, clicks, highlights, and action labels in real-time!</p>
+
+        <div class="demo-section">
+            <h2>Form Demo</h2>
+            <p>Test filling inputs and clicking buttons</p>
+            <input type="text" id="username" placeholder="Username" />
+            <input type="email" id="email" placeholder="Email" />
+            <input type="password" id="password" placeholder="Password" />
+            <br>
+            <button id="submit">Submit Form</button>
+            <button id="reset">Reset</button>
+        </div>
+
+        <div class="demo-section">
+            <h2>Navigation Demo</h2>
+            <p>Test clicking links and buttons</p>
+            <a href="#section1" id="link1">Go to Section 1</a> |
+            <a href="#section2" id="link2">Go to Section 2</a> |
+            <a href="#section3" id="link3">Go to Section 3</a>
+            <br><br>
+            <button id="btn1">Button 1</button>
+            <button id="btn2">Button 2</button>
+            <button id="btn3">Button 3</button>
+        </div>
+
+        <div class="demo-section">
+            <h2>Card Demo</h2>
+            <p>Test clicking cards</p>
+            <div class="card" id="card1">
+                <h3>Card 1</h3>
+                <p>Click me!</p>
+            </div>
+            <div class="card" id="card2">
+                <h3>Card 2</h3>
+                <p>Click me!</p>
+            </div>
+            <div class="card" id="card3">
+                <h3>Card 3</h3>
+                <p>Click me!</p>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Search Demo</h2>
+            <p>Test search functionality</p>
+            <input type="text" id="search" placeholder="Search..." />
+            <button id="searchBtn">Search</button>
+            <div id="results" style="margin-top: 10px;"></div>
+        </div>
+
+        <div id="section1" class="demo-section">
+            <h2>Section 1</h2>
+            <p>Target section for navigation testing</p>
+        </div>
+
+        <div id="section2" class="demo-section">
+            <h2>Section 2</h2>
+            <p>Another target section</p>
+        </div>
+
+        <div id="section3" class="demo-section">
+            <h2>Section 3</h2>
+            <p>Final target section</p>
+        </div>
+
+        <script>
+            // Add some interactivity for demo purposes
+            document.getElementById('submit')?.addEventListener('click', () => {
+                alert('Form submitted!');
+            });
+
+            document.getElementById('reset')?.addEventListener('click', () => {
+                document.getElementById('username').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('password').value = '';
+            });
+
+            document.getElementById('searchBtn')?.addEventListener('click', () => {
+                const query = document.getElementById('search').value;
+                document.getElementById('results').innerHTML =
+                    `<p>Search results for: <strong>${query}</strong></p>`;
+            });
+
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('click', () => {
+                    alert(`Clicked ${card.id}`);
+                });
+            });
+
+            document.querySelectorAll('[id^="btn"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    console.log(`Clicked ${btn.id}`);
+                });
+            });
+        </script>
+    </body>
+
+</html>

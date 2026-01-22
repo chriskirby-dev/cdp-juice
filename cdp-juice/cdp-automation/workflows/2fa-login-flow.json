@@ -1,0 +1,84 @@
+{
+    "name": "2FA Login Flow",
+    "description": "Login with TOTP 2FA authentication",
+    "actions": [
+        {
+            "action": "navigate",
+            "params": {
+                "url": "https://github.com/login"
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "duration": 2000
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": {
+                    "selector": "#login_field"
+                },
+                "text": "myusername"
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": {
+                    "selector": "#password"
+                },
+                "text": "mypassword"
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": {
+                    "selector": "input[type='submit']"
+                }
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "duration": 3000
+            }
+        },
+        {
+            "action": "2fa-auth",
+            "params": {
+                "mode": "generate",
+                "secret": "JBSWY3DPEHPK3PXP",
+                "targetInput": {
+                    "selector": "#app_totp"
+                },
+                "autoSubmit": false,
+                "storeCode": "totpCode"
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "duration": 500
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": {
+                    "selector": "button",
+                    "text": "Verify",
+                    "match": "contains"
+                }
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "duration": 2000
+            }
+        }
+    ]
+}

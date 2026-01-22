@@ -1,0 +1,197 @@
+{
+  "name": "Multi-Factor Authentication Flow",
+  "description": "Complete authentication with password, SMS, and 2FA",
+  "actions": [
+    {
+      "action": "resize-browser",
+      "params": {
+        "width": 1280,
+        "height": 900,
+        "resetPosition": true
+      }
+    },
+    {
+      "action": "navigate",
+      "params": {
+        "url": "https://secure-banking.example.com/login"
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 2000
+      }
+    },
+    {
+      "action": "set-data",
+      "params": {
+        "key": "loginStartTime",
+        "value": "{{timestamp}}",
+        "type": "string"
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "selector": {
+          "selector": "input[name='username']"
+        },
+        "text": "customer12345"
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "selector": {
+          "selector": "input[name='password']"
+        },
+        "text": "MySecureP@ssw0rd"
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": {
+          "selector": "button[type='submit']"
+        }
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 3000
+      }
+    },
+    {
+      "action": "extract-text",
+      "params": {
+        "selector": {
+          "selector": ".auth-step-indicator"
+        },
+        "storeAs": "currentAuthStep",
+        "trim": true
+      }
+    },
+    {
+      "action": "sms-verification",
+      "params": {
+        "imapHost": "imap.gmail.com",
+        "imapPort": 993,
+        "email": "banking-automation@gmail.com",
+        "password": "app-password-here",
+        "smsFromRegex": "SecureBank|\\d+@vtext\\.com",
+        "codePattern": "\\b\\d{6}\\b",
+        "targetInput": {
+          "selector": "#sms_verification_code"
+        },
+        "autoSubmit": false,
+        "timeout": 180,
+        "pollInterval": 5,
+        "storeCode": "smsCode"
+      }
+    },
+    {
+      "action": "get-data",
+      "params": {
+        "key": "smsCode",
+        "logValue": true
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 500
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": {
+          "selector": "button#verify_sms"
+        }
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 2000
+      }
+    },
+    {
+      "action": "2fa-auth",
+      "params": {
+        "mode": "generate",
+        "secret": "BANKING2FASECRETKEY",
+        "targetInput": {
+          "selector": "#totp_code"
+        },
+        "autoSubmit": false,
+        "storeCode": "totpCode"
+      }
+    },
+    {
+      "action": "get-data",
+      "params": {
+        "key": "totpCode",
+        "logValue": true
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 500
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": {
+          "selector": "button",
+          "text": "Complete Login",
+          "match": "contains"
+        }
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 3000
+      }
+    },
+    {
+      "action": "extract-text",
+      "params": {
+        "selector": {
+          "selector": ".account-balance"
+        },
+        "storeAs": "accountBalance",
+        "trim": true
+      }
+    },
+    {
+      "action": "extract-text",
+      "params": {
+        "selector": {
+          "selector": ".last-login"
+        },
+        "storeAs": "lastLoginTime",
+        "trim": true
+      }
+    },
+    {
+      "action": "get-data",
+      "params": {
+        "key": "accountBalance",
+        "logValue": true
+      }
+    },
+    {
+      "action": "set-data",
+      "params": {
+        "key": "loginComplete",
+        "value": "true",
+        "type": "boolean"
+      }
+    }
+  ]
+}

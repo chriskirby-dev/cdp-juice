@@ -1,0 +1,32 @@
+{
+  "name": "example.json",
+  "steps": [
+    {
+      "action": "navigate",
+      "params": {
+        "url": "https://www.assurancewireless.com/"
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": {
+          "selector": "a",
+          "text": "My Account",
+          "match": "contains"
+        },
+        "button": "left",
+        "clickCount": 1,
+        "delay": 50,
+        "waitForEvent": false
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "selector": "#user",
+        "text": "demo"
+      }
+    }
+  ]
+}

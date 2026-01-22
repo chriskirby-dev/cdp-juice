@@ -1,0 +1,90 @@
+{
+    "name": "SMS Login Flow",
+    "description": "Complete login workflow with SMS verification",
+    "actions": [
+        {
+            "action": "navigate",
+            "params": {
+                "url": "https://example.com/login"
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "duration": 2000
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": {
+                    "selector": "input[name='email']"
+                },
+                "text": "user@example.com"
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": {
+                    "selector": "input[name='password']"
+                },
+                "text": "SecurePassword123"
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": {
+                    "selector": "button[type='submit']"
+                }
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "duration": 3000
+            }
+        },
+        {
+            "action": "sms-verification",
+            "params": {
+                "imapHost": "imap.gmail.com",
+                "imapPort": 993,
+                "email": "automation@gmail.com",
+                "password": "your-app-password-here",
+                "smsFromRegex": "txt\\.voice\\.google\\.com|\\d+@txt\\.att\\.net",
+                "codePattern": "\\b\\d{6}\\b",
+                "targetInput": {
+                    "selector": "#verification_code"
+                },
+                "autoSubmit": false,
+                "timeout": 300,
+                "pollInterval": 5,
+                "storeCode": "smsVerificationCode"
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "duration": 500
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": {
+                    "selector": "button",
+                    "text": "Verify",
+                    "match": "contains"
+                }
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "duration": 2000
+            }
+        }
+    ]
+}

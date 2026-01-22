@@ -1,0 +1,58 @@
+{
+  "name": "chime-email-check.json",
+  "steps": [
+    {
+      "action": "navigate",
+      "params": {
+        "context": "main",
+        "url": "https://app.chime.com/login",
+        "waitForLoad": false,
+        "timeout": 30000,
+        "label": "Goto Chime Login",
+        "beforeDelay": 0,
+        "afterDelay": 0
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": "a:contains(\"Forgot your email address?\")",
+        "x": 356,
+        "y": 542
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": "#Phone\\ number",
+        "x": 379,
+        "y": 470
+      }
+    },
+    {
+      "action": "fillInput",
+      "params": {
+        "context": "main",
+        "selector": "#Phone\\ number",
+        "text": "{{assurance-wireless.phone}}",
+        "clear": false,
+        "pressEnter": false,
+        "delay": 150,
+        "label": "",
+        "beforeDelay": 0,
+        "afterDelay": 0
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "selector": "button:contains(\"Next\")",
+        "x": 535,
+        "y": 588
+      }
+    }
+  ],
+  "displayName": "Chime Email Check",
+  "browserWidth": 1280,
+  "browserHeight": 720
+}

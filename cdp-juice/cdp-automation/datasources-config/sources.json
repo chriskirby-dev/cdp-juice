@@ -1,0 +1,40 @@
+{
+  "Chrome Protocol": {
+    "name": "Chrome Protocol",
+    "type": "json",
+    "config": {
+      "type": "json",
+      "path": "D:\\ChromeDevProtocol\\cdp-protocols\\index.json"
+    },
+    "createdAt": "2026-01-16T15:18:24.133Z"
+  },
+  "Assurance Wireless": {
+    "name": "Assurance Wireless",
+    "type": "json",
+    "config": {
+      "type": "json",
+      "path": "D:\\DataSets\\assurance-wireless.json",
+      "createNew": false,
+      "triggers": [
+        {
+          "watchProperty": "phone",
+          "setProperty": "phoneUpdated",
+          "setValue": "new Date().toISOString()",
+          "setType": "string",
+          "evaluateJs": true
+        }
+      ]
+    },
+    "createdAt": "2026-01-16T22:44:23.199Z"
+  },
+  "Identities": {
+    "name": "Identities",
+    "type": "sqlite",
+    "config": {
+      "type": "sqlite",
+      "path": "D:\\DataSets\\identities.db",
+      "createNew": true
+    },
+    "createdAt": "2026-01-22T01:09:53.812Z"
+  }
+}

@@ -1,0 +1,1 @@
+{"workflow":{"name":"test-run","steps":[{"action":"navigate","params":{"url":"https://www.assurancewireless.com/"}},{"action":"click","params":{"selector":{"selector":"#menu_Main .navItemBlueBG a","text":"My Account","match":"contains"},"button":"left","clickCount":1,"delay":50,"waitForEvent":true}},{"action":"type","params":{"selector":"#user","text":"demo"}}]}}

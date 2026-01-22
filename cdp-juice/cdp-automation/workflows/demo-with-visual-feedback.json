@@ -1,0 +1,83 @@
+﻿{
+    "name": "demo-with-visual-feedback.json",
+    "displayName": "Demo with Visual Feedback",
+    "steps": [
+        {
+            "action": "navigate",
+            "params": {
+                "url": "http://localhost:3001/demo.html",
+                "afterDelay": 1000
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#username"
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": "#username",
+                "text": "demo_user",
+                "afterDelay": 500
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#email"
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": "#email",
+                "text": "demo@example.com",
+                "afterDelay": 500
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#password"
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": "#password",
+                "text": "password123",
+                "afterDelay": 1000
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#submit",
+                "waitForEvent": true,
+                "afterDelay": 1000
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#card1",
+                "afterDelay": 500
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#card2",
+                "afterDelay": 500
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#card3"
+            }
+        }
+    ]
+}

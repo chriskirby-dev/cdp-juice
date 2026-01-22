@@ -1,0 +1,180 @@
+{
+    "name": "realistic-demo-with-data.json",
+    "displayName": "Realistic Demo with Data",
+    "steps": [
+        {
+            "action": "resize-browser",
+            "params": {
+                "width": 1440,
+                "height": 900,
+                "resetPosition": true
+            }
+        },
+        {
+            "action": "navigate",
+            "params": {
+                "url": "http://localhost:3001/demo.html",
+                "afterDelay": 1500
+            }
+        },
+        {
+            "action": "set-data",
+            "params": {
+                "key": "testUser",
+                "value": "demo_user_001",
+                "type": "string"
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#username"
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": "#username",
+                "text": "demo_user_001",
+                "afterDelay": 800
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#email"
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": "#email",
+                "text": "demo@example.com",
+                "afterDelay": 700
+            }
+        },
+        {
+            "action": "extract-text",
+            "params": {
+                "selector": "h1",
+                "storeAs": "pageTitle",
+                "trim": true
+            }
+        },
+        {
+            "action": "get-data",
+            "params": {
+                "key": "pageTitle",
+                "logValue": true
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#password"
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": "#password",
+                "text": "SecurePass123!",
+                "afterDelay": 1000
+            }
+        },
+        {
+            "action": "set-data",
+            "params": {
+                "key": "clickCount",
+                "value": "0",
+                "type": "number"
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#btn1",
+                "afterDelay": 600
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#btn2",
+                "afterDelay": 500
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#btn3",
+                "afterDelay": 1200
+            }
+        },
+        {
+            "action": "resize-browser",
+            "params": {
+                "width": 1024,
+                "height": 768,
+                "resetPosition": false,
+                "afterDelay": 800
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#search"
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": "#search",
+                "text": "test query with random timing",
+                "afterDelay": 500
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#searchBtn",
+                "afterDelay": 1000
+            }
+        },
+        {
+            "action": "extract-text",
+            "params": {
+                "selector": "#results",
+                "storeAs": "searchResults",
+                "trim": true
+            }
+        },
+        {
+            "action": "get-data",
+            "params": {
+                "key": "searchResults",
+                "logValue": true
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#card1",
+                "afterDelay": 700
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#card2",
+                "afterDelay": 600
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": "#card3"
+            }
+        }
+    ]
+}

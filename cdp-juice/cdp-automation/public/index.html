@@ -1,0 +1,495 @@
+<!doctype html>
+<html>
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>CDP Automation Control Panel</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 16px;
+            }
+
+            /* Tabs styling */
+            .tabs {
+                display: flex;
+                border-bottom: 2px solid #1976d2;
+                margin-bottom: 16px;
+            }
+
+            .tab {
+                padding: 12px 24px;
+                cursor: pointer;
+                background: #f5f5f5;
+                border: none;
+                border-bottom: 3px solid transparent;
+                font-size: 16px;
+                font-weight: 500;
+                transition: all 0.2s;
+            }
+
+            .tab:hover {
+                background: #e8e8e8;
+            }
+
+            .tab.active {
+                background: white;
+                border-bottom: 3px solid #1976d2;
+                color: #1976d2;
+            }
+
+            .tab-content {
+                display: none;
+            }
+
+            .tab-content.active {
+                display: block;
+            }
+
+            /* Modal overlay */
+            .modal-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .modal-overlay.active {
+                display: flex;
+            }
+
+            .modal {
+                background: white;
+                border-radius: 8px;
+                padding: 24px;
+                max-width: 500px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            }
+
+            .modal h3 {
+                margin-top: 0;
+            }
+
+            .form-group {
+                margin-bottom: 16px;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 4px;
+                font-weight: 500;
+            }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                padding: 8px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                box-sizing: border-box;
+            }
+
+            .form-group .help-text {
+                font-size: 12px;
+                color: #666;
+                margin-top: 4px;
+            }
+
+            .button-group {
+                display: flex;
+                gap: 8px;
+                justify-content: flex-end;
+                margin-top: 24px;
+            }
+
+            /* Context menu for data source selection */
+            .context-menu {
+                display: none;
+                position: fixed;
+                background: white;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                z-index: 10000;
+                min-width: 200px;
+                max-height: 400px;
+                overflow-y: auto;
+            }
+
+            .context-menu.active {
+                display: block;
+            }
+
+            .context-menu-item {
+                padding: 8px 12px;
+                cursor: pointer;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .context-menu-item:hover {
+                background: #f5f5f5;
+            }
+
+            .context-menu-item.disabled {
+                color: #999;
+                cursor: not-allowed;
+            }
+
+            .context-menu-item.disabled:hover {
+                background: white;
+            }
+
+            .context-menu-header {
+                padding: 8px 12px;
+                background: #f5f5f5;
+                font-weight: bold;
+                font-size: 12px;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .context-menu-subitem {
+                padding: 6px 12px 6px 24px;
+                cursor: pointer;
+                font-size: 13px;
+            }
+
+            .context-menu-subitem:hover {
+                background: #e8f4ff;
+            }
+
+            /* Layout: playhead | list (flex) | editor (fixed) */
+            #container {
+                display: flex;
+                align-items: flex-start;
+                gap: 0;
+                height: calc(100vh - 100px);
+                position: relative;
+                flex: 0 0 auto;
+            }
+
+            #playhead-col {
+                width: 40px;
+                min-width: 40px;
+                max-width: 40px;
+                position: relative;
+            }
+
+            #list-col {
+                flex: 1 1 auto;
+                min-width: 0;
+                overflow: auto;
+            }
+
+            #editor {
+                width: 400px;
+                background-color: #f3f3f3;
+                box-sizing: border-box;
+                padding: 12px;
+
+                border-left: 1px solid #ddd;
+                overflow: auto;
+                flex: 0 0 auto;
+            }
+
+            #editor #form {
+                padding: 0;
+                display: block;
+            }
+
+            .action-item {
+                padding: 12px;
+                border: 1px solid #ddd;
+                margin: 6px;
+                cursor: pointer;
+                width: calc(100% - 24px);
+                box-sizing: border-box;
+                position: relative;
+                padding-right: 88px
+            }
+
+            .action-item .item-actions {
+                display: none;
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                gap: 6px
+            }
+
+            .action-item .item-actions button {
+                display: inline-block
+            }
+
+            .action-item:hover .item-actions {
+                display: flex
+            }
+
+            label {
+                display: block;
+                margin-top: 8px
+            }
+
+            /* make playhead area visually separate */
+            #playhead-col {
+                background: transparent;
+            }
+
+            /* ensure list fills full width available */
+            #list {
+                padding: 8px 4px;
+            }
+
+            .field {
+                display: block;
+                margin-bottom: 12px;
+                border: 1px solid #d2d2d2;
+                padding: 5px;
+
+            }
+
+            .field.dark {
+                background-color: #36404d;
+                border-color: #3a3f47;
+                border-radius: 5px;
+            }
+
+            .field.col {
+                border: none;
+            }
+
+            .field label {
+                display: block;
+                font-weight: bold;
+                font-size: 12px;
+                margin-top: 0;
+                margin-bottom: 4px;
+            }
+
+            .field.dark label {
+                color: #FFF;
+                text-transform: uppercase;
+                font-size: 11px;
+
+            }
+
+            .field.dark .description {
+                color: #FFF;
+                font-size: 11px;
+                margin-top: 4px;
+                display: none;
+            }
+
+            .field.dark:hover .description {
+                display: block;
+            }
+
+            .field input:not([type="checkbox"]) {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 6px;
+                border: 1px solid #ccc;
+                border-radius: 3px;
+            }
+
+            .cols {
+                display: flex;
+                gap: 16px;
+            }
+
+            .col {
+                flex: 1;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h2 style="position:absolute; right: 12px; top: 12px; margin: 0;">CDP Automation Control Panel</h2>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="automation">Automation</button>
+            <button class="tab" data-tab="datasources">Data Sources</button>
+        </div>
+
+        <div style="clear: both;"></div>
+
+        <!-- Automation Tab Content -->
+        <div id="automation-tab" class="tab-content active">
+            <div
+                style="margin-bottom: 16px; padding: 12px; background: #f3f3f3; border: 2px solid #d2d2d2; border-radius: 4px;">
+                <div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px; display: block;">
+                        <label style="display: block; margin-bottom: 4px; font-weight: bold; font-size: 14px;">Workflow
+                            Name:</label>
+                        <input type="text" id="workflowName" placeholder="Enter workflow name"
+                            style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 3px; box-sizing: border-box;" />
+                    </div>
+                    <div style="flex: 1; min-width: 200px; display: block;">
+                        <label style="display: block; margin-bottom: 4px; font-weight: bold; font-size: 14px;">Load
+                            Workflow:</label>
+                        <div style="display: flex; gap: 8px;">
+                            <select id="workflowSelector"
+                                style="flex: 1; padding: 6px; border: 1px solid #ccc; border-radius: 3px; box-sizing: border-box;">
+                                <option value="">-- Select a workflow --</option>
+                            </select>
+                            <button id="loadWorkflowBtn"
+                                style="padding: 8px 16px; background: #6c757d; color: white; border: none; border-radius: 3px; cursor: pointer; font-weight: bold; white-space: nowrap;">📁
+                                Load</button>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; display: block;">
+                        <label style="display: block; margin-bottom: 4px; font-weight: bold; font-size: 14px;">Workflow
+                            Actions:</label>
+                        <div style="display: flex; gap: 8px;">
+                            <button id="saveWorkflow"
+                                style="padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer; font-weight: bold;">💾
+                                Save</button>
+                            <button id="runWorkflow"
+                                style="padding: 8px 16px; background: #1976d2; color: white; border: none; border-radius: 3px; cursor: pointer; font-weight: bold;">▶️
+                                Run</button>
+                            <button id="clearWorkflow"
+                                style="padding: 8px 16px; background: #dc3545; color: white; border: none; border-radius: 3px; cursor: pointer; font-weight: bold;">🗑️
+                                Clear Workflow</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-bottom: 16px; padding: 12px; background: #f5f5f5; border-radius: 4px;">
+                <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+                    <label style="display: inline-flex; align-items: center; gap: 8px; margin: 0;">
+                        <input type="checkbox" id="visualFeedback" checked />
+                        <span>Visual Feedback</span>
+                    </label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <label style="margin: 0;">Browser Size:</label>
+                        <input type="number" id="browserWidth" placeholder="Width" value="1280" style="width: 80px;" />
+                        <span>×</span>
+                        <input type="number" id="browserHeight" placeholder="Height" value="720" style="width: 80px;" />
+                    </div>
+                </div>
+                <div style="margin-top: 8px; font-size: 12px; color: #666;">
+                    Visual feedback shows cursor, clicks, and highlights. Browser size applies when running workflows.
+                </div>
+            </div>
+            <div id="container">
+                <div id="playhead-col" aria-hidden="true"></div>
+                <div id="list-col">
+                    <h3>Actions</h3>
+                    <div id="list-toolbar" style="display:none">
+                        <!-- toolbar shown when item selected: only insert controls -->
+                        <div id="toolbar"
+                            style="position:sticky;top:0;background:#fff;padding:8px;border-bottom:1px solid #eee;z-index:20;display:flex;gap:8px;align-items:center">
+                            <button id="insertAbove">Insert Above</button>
+                            <button id="insertBelow">Insert Below</button>
+                            <div style="flex:1"></div>
+                            <button id="launchTarget">Launch Target</button>
+                            <button id="startRec">Start Recording</button>
+                        </div>
+                    </div>
+                    <div id="list"></div>
+                </div>
+                <div id="editor">
+                    <h3>Step Editor</h3>
+                    <div id="form"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Sources Tab Content -->
+        <div id="datasources-tab" class="tab-content">
+            <div style="display: flex; gap: 16px; height: calc(100vh - 150px);">
+                <!-- Data Sources List -->
+                <div style="flex: 1; overflow: auto; border: 1px solid #ddd; border-radius: 4px; padding: 16px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <h3 style="margin: 0;">Data Sources</h3>
+                        <button id="addDataSource"
+                            style="padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer;">+
+                            Add Data Source</button>
+                    </div>
+                    <div id="dataSourcesList"></div>
+                </div>
+
+                <!-- Data Source Editor -->
+                <div style="flex: 1; border: 1px solid #ddd; border-radius: 4px; padding: 16px;">
+                    <h3>Data Source Editor</h3>
+                    <div id="dataSourceEditor">
+                        <p style="color: #666;">Select a data source to edit or create a new one.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Context Menu for Data Source Selection -->
+        <div id="dataContextMenu" class="context-menu"></div>
+
+        <!-- Data Source Creation Modal -->
+        <div id="dataSourceModal" class="modal-overlay">
+            <div class="modal">
+                <h3 id="modalTitle">Add Data Source</h3>
+                <form id="dataSourceForm">
+                    <div class="form-group">
+                        <label for="dsName">Name *</label>
+                        <input type="text" id="dsName" required placeholder="e.g., testPins">
+                        <div class="help-text">Unique name for this data source</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dsType">Type *</label>
+                        <select id="dsType" required>
+                            <option value="">-- Select type --</option>
+                            <option value="sqlite">SQLite Database</option>
+                            <option value="json">JSON File</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="sqliteOptions" style="display: none;">
+                        <label>Database Options</label>
+                        <div style="display: flex; gap: 16px; margin-bottom: 8px;">
+                            <label style="display: flex; align-items: center; gap: 4px;">
+                                <input type="radio" name="dbMode" value="link" checked>
+                                <span>Link to existing</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 4px;">
+                                <input type="radio" name="dbMode" value="create">
+                                <span>Create new database</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="pathGroup">
+                        <label for="dsPath">File Path *</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="dsPath" required placeholder="e.g., ./data/testpins.db">
+                            <button type="button" id="browseFile"
+                                style="padding: 8px 16px; white-space: nowrap;">Browse...</button>
+                            <input type="file" id="fileInput" style="display: none;"
+                                accept=".db,.sqlite,.sqlite3,.json">
+                        </div>
+                        <div class="help-text" id="pathHelp">Relative or absolute file path</div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" id="cancelDataSource"
+                            style="padding: 8px 16px; background: #6c757d; color: white; border: none; border-radius: 3px; cursor: pointer;">Cancel</button>
+                        <button type="submit"
+                            style="padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer;">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="/app.js"></script>
+    </body>
+
+</html>

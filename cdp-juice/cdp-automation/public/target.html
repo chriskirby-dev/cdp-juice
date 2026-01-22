@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+
+    <head>
+        <meta charset="utf-8" />
+        <title>CDP Automation Target</title>
+        <style>
+            body {
+                font-family: Segoe UI, Arial;
+                padding: 20px
+            }
+
+            button {
+                padding: 8px 12px;
+                margin: 6px
+            }
+        </style>
+        <script>
+            // simple instrumentation to show clicks in console for InputSimulator confirm
+            window.addEventListener('click', (e) => {
+                try { console.log('__CDP_EVENT_FIRED__:click'); } catch (e) { }
+            }, true);
+            window.addEventListener('input', (e) => { try { console.log('__CDP_EVENT_FIRED__:input'); } catch (e) { } }, true);
+        </script>
+    </head>
+
+    <body>
+        <h2>CDP Automation Target Page</h2>
+        <p>Use this page for automation testing.</p>
+        <button id="login">Login</button>
+        <div style="margin-top:12px">
+            <label>Username: <input id="user" /></label>
+        </div>
+        <div style="margin-top:12px">
+            <label>Password: <input id="pass" type="password" /></label>
+        </div>
+        <p style="margin-top:18px">Click buttons or type into fields to see console events.</p>
+    </body>
+
+</html>

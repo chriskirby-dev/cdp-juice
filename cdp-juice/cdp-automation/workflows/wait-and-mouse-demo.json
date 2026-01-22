@@ -1,0 +1,215 @@
+{
+    "name": "Wait Types & Mouse Move Demo",
+    "description": "Demonstrates all wait types and mouse move functionality",
+    "actions": [
+        {
+            "action": "resize-browser",
+            "params": {
+                "width": 1280,
+                "height": 900,
+                "resetPosition": true
+            }
+        },
+        {
+            "action": "navigate",
+            "params": {
+                "url": "http://localhost:3001/public/demo.html",
+                "waitForLoad": true,
+                "timeout": 10000
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "pageLoad",
+                "timeout": 10000
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "duration",
+                "duration": 1000
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "element",
+                "selector": {
+                    "selector": "#name"
+                },
+                "timeout": 5000
+            }
+        },
+        {
+            "action": "mouse-move",
+            "params": {
+                "mode": "element",
+                "selector": {
+                    "selector": "#name"
+                },
+                "humanLike": true,
+                "duration": 500
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "duration",
+                "duration": 500
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": {
+                    "selector": "#name"
+                }
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": {
+                    "selector": "#name"
+                },
+                "text": "John Doe"
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "visible",
+                "selector": {
+                    "selector": "#email"
+                },
+                "timeout": 5000
+            }
+        },
+        {
+            "action": "mouse-move",
+            "params": {
+                "mode": "element",
+                "selector": {
+                    "selector": "#email"
+                },
+                "humanLike": true,
+                "duration": 400
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "duration",
+                "duration": 300
+            }
+        },
+        {
+            "action": "click",
+            "params": {
+                "selector": {
+                    "selector": "#email"
+                }
+            }
+        },
+        {
+            "action": "type",
+            "params": {
+                "selector": {
+                    "selector": "#email"
+                },
+                "text": "john@example.com"
+            }
+        },
+        {
+            "action": "mouse-move",
+            "params": {
+                "mode": "coordinates",
+                "x": 100,
+                "y": 100,
+                "humanLike": true,
+                "duration": 600
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "duration",
+                "duration": 500
+            }
+        },
+        {
+            "action": "mouse-move",
+            "params": {
+                "mode": "element",
+                "selector": {
+                    "selector": "button[type='submit']"
+                },
+                "humanLike": true,
+                "duration": 400
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "duration",
+                "duration": 500
+            }
+        },
+        {
+            "action": "extract-text",
+            "params": {
+                "selector": {
+                    "selector": "h1"
+                },
+                "storeAs": "pageTitle",
+                "trim": true
+            }
+        },
+        {
+            "action": "get-data",
+            "params": {
+                "key": "pageTitle",
+                "logValue": true
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "text",
+                "text": "Demo Page",
+                "timeout": 5000
+            }
+        },
+        {
+            "action": "mouse-move",
+            "params": {
+                "mode": "element",
+                "selector": {
+                    "selector": ".card",
+                    "text": "Search",
+                    "match": "contains"
+                },
+                "offsetX": 10,
+                "offsetY": 10,
+                "humanLike": true,
+                "duration": 500
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "duration",
+                "duration": 1000
+            }
+        },
+        {
+            "action": "wait",
+            "params": {
+                "type": "networkIdle",
+                "timeout": 5000
+            }
+        }
+    ]
+}
