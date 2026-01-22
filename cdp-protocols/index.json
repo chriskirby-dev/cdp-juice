@@ -8800,13 +8800,6 @@
           "$ref": "CookiePriority"
         },
         {
-          "name": "sameParty",
-          "description": "True if cookie is SameParty.",
-          "experimental": true,
-          "optional": true,
-          "type": "boolean"
-        },
-        {
           "name": "sourceScheme",
           "description": "Cookie source scheme type.",
           "experimental": true,

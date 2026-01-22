@@ -57,12 +57,31 @@ export function launchChromeWithDebug(urls = [], { chromePath, port = 9222, user
         profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "cdp-profile-"));
     }
 
+    // Create Default profile directory if it doesn't exist
+    const defaultDir = path.join(profileDir, "Default");
+    if (!fs.existsSync(defaultDir)) {
+        fs.mkdirSync(defaultDir, { recursive: true });
+    }
+
+    // Create Preferences file to disable password manager
+    const prefsPath = path.join(defaultDir, "Preferences");
+    const prefs = {
+        credentials_enable_service: false,
+        profile: {
+            password_manager_enabled: false
+        }
+    };
+    fs.writeFileSync(prefsPath, JSON.stringify(prefs, null, 2));
+    console.log("[launcher] Created Preferences file to disable password manager");
+
     const args = [
         `--user-data-dir=${profileDir}`,
         `--remote-debugging-port=${port}`,
         "--no-first-run",
         "--disable-default-apps",
-        "--disable-popup-blocking"
+        "--disable-popup-blocking",
+        "--disable-infobars",
+        "--disable-notifications"
     ];
 
     if (newWindow) args.push("--new-window");

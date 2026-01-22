@@ -10,6 +10,40 @@ await syncProtocols();
 
 export default class CDP extends Emitter {
     /**
+     * Launch Chrome with debugging and return a connected CDP instance
+     * @param {object} options - Launch options (port, urls, chromePath, etc.)
+     * @returns {Promise<CDP>} Connected CDP instance
+     */
+    static async launch(options = {}) {
+        const port = options.port || 9222;
+        const urls = options.urls || [];
+
+        // Launch Chrome
+        launchChromeWithDebug(urls, { ...options, port });
+
+        // Wait for Chrome to be ready
+        await new Promise((r) => setTimeout(r, 1000));
+
+        // Create and connect CDP instance
+        const cdp = new CDP(port);
+        await cdp.connect();
+
+        return cdp;
+    }
+
+    /**
+     * Connect to an existing Chrome instance
+     * @param {object} options - Connection options (port, etc.)
+     * @returns {Promise<CDP>} Connected CDP instance
+     */
+    static async connect(options = {}) {
+        const port = options.port || 9222;
+        const cdp = new CDP(port);
+        await cdp.connect();
+        return cdp;
+    }
+
+    /**
      * Create a new CDP client instance.
      * @param {number} port - The Chrome remote debugging port (default 9222)
      * @param {object} options - Additional options (e.g., launchExternalBrowser)

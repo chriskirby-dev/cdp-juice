@@ -360,8 +360,8 @@ export default class ChromeTargets extends Emitter {
         this.cdp.ws.hook("Target.targetInfoChanged", (params) => {
             // Only process page-type targets, ignore iframes and other types
             if (params.targetInfo.type !== "page") {
-                console.log(`Ignoring non-page target: ${params.targetInfo.type} - ${params.targetInfo.url}`);
-                return;
+                //  console.log(`Ignoring non-page target: ${params.targetInfo.type} - ${params.targetInfo.url}`);
+                //  return;
             }
 
             console.log(`[Targets] Target info changed:`, params.targetInfo);

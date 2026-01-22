@@ -138,14 +138,17 @@ export default class ChromeWebSocket extends WebSocket {
     }
 
     #onClose() {
-        this.emit("close");
+        // underlying WebSocket already emits 'close'; avoid re-emitting to prevent recursion
+        // place for cleanup logic if needed in future
     }
 
     #onError(error) {
-        this.emit("error", error);
+        // underlying WebSocket already emits 'error'; avoid re-emitting to prevent recursion
+        // could log or transform the error here if desired
     }
 
     #onOpen() {
-        this.emit("open");
+        // underlying WebSocket already emits 'open'; avoid re-emitting to prevent recursion
+        // initialization logic after open can be added here
     }
 }

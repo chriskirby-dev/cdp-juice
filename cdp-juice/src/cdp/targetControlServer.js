@@ -49,6 +49,10 @@ export default class TargetControlServer {
         log(`[TargetControlServer] Control message: ${msg.type}`);
 
         switch (msg.type) {
+            case "get-targets":
+                await this.getTargets(ws);
+                break;
+
             case "connectTarget":
                 await this.connectTarget(ws, msg.targetId);
                 break;
@@ -88,6 +92,34 @@ export default class TargetControlServer {
             case "evaluate":
                 await this.evaluate(ws, msg.targetId, msg.expression);
                 break;
+        }
+    }
+
+    async getTargets(ws) {
+        try {
+            const targets = Array.from(this.cdp.targets.list.values()).map((target) => ({
+                targetId: target.id,
+                id: target.id,
+                type: target.type,
+                title: target.title,
+                url: target.url,
+                webSocketDebuggerUrl: target.webSocketDebuggerUrl
+            }));
+
+            ws.send(
+                JSON.stringify({
+                    type: "targets-list",
+                    targets: targets
+                })
+            );
+        } catch (err) {
+            console.error("[TargetControlServer] Error getting targets:", err);
+            ws.send(
+                JSON.stringify({
+                    type: "error",
+                    error: `Failed to get targets: ${err.message}`
+                })
+            );
         }
     }
 

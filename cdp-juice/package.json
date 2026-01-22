@@ -1,8 +1,8 @@
 {
-    "name": "cdp-helpers",
+    "name": "cdp-juice",
     "version": "1.0.0",
     "description": "Basic helpers for Chrome DevTools Protocol (CDP)",
-    "main": "src/cdp/connection.js",
+    "main": "src/cdp/main.js",
     "type": "module",
     "scripts": {
         "test": "echo \"No tests specified\" && exit 0"
@@ -14,6 +14,10 @@
         "protocol",
         "automation"
     ],
-    "author": "",
-    "license": "MIT"
+    "author": "Chris Kirby",
+    "license": "MIT",
+    "dependencies": {
+        "better-sqlite3": "^12.6.0",
+        "ws": "^8.19.0"
+    }
 }
