@@ -39743,3 +39743,72 @@ This file is being treated as an ES module because it has a '.js' file extension
 [2026-01-22T01:08:26.808Z] [Registry] Successfully loaded 18 actions
 [2026-01-22T01:08:26.815Z] cdp-automation server running at http://localhost:3001 (argv:none, env.PORT:none)
 [2026-01-22T01:09:53.833Z] [DataSourceManager] Saved 3 data sources
+[2026-01-22T11:35:18.063Z] [DataSourceManager] Loaded 3 data sources
+[2026-01-22T11:35:18.064Z] [Server] Data Source Manager initialized
+[2026-01-22T11:35:18.065Z] [Registry] Scanning D:\ChromeDevProtocol\cdp-juice\cdp-automation\actions for action files...
+[2026-01-22T11:35:18.067Z] [Registry] ✓ Loaded clickAction.js (click: Click Element)
+[2026-01-22T11:35:18.069Z] [Registry] ✓ Loaded conditionalAction.js (conditional: If/Else Condition)
+[2026-01-22T11:35:18.070Z] [Registry] ✓ Loaded emailWaitAction.js (email-wait: Wait for Email)
+[2026-01-22T11:35:18.071Z] [Registry] ✓ Loaded extractTextAction.js (extract-text: Extract Text)
+[2026-01-22T11:35:18.072Z] [Registry] ✓ Loaded fillInputAction.js (fillInput: Fill Input)
+[2026-01-22T11:35:18.074Z] [Registry] ✓ Loaded forEachDataAction.js (forEachData: For Each Data Row)
+[2026-01-22T11:35:18.075Z] [Registry] ✓ Loaded getDataAction.js (get-data: Get Data)
+[2026-01-22T11:35:18.076Z] [Registry] ✓ Loaded includeWorkflowAction.js (include-workflow: Include Workflow File)
+[2026-01-22T11:35:18.077Z] [Registry] ✓ Loaded mouseMoveAction.js (mouse-move: Mouse Move / Hover)
+[2026-01-22T11:35:18.079Z] [Registry] ✓ Loaded mutateDomAction.js (mutateDom: Mutate DOM Element)
+[2026-01-22T11:35:18.080Z] [Registry] ✓ Loaded navigateAction.js (navigate: Navigate)
+[2026-01-22T11:35:18.082Z] [Registry] ✓ Loaded queryDataAction.js (queryData: Query Data Source)
+[2026-01-22T11:35:18.084Z] [Registry] ✓ Loaded resizeBrowserAction.js (resize-browser: Resize Browser)
+[2026-01-22T11:35:18.085Z] [Registry] ✓ Loaded setDataAction.js (set-data: Set Data)
+[2026-01-22T11:35:18.098Z] [Registry] ✓ Loaded smsVerificationAction.js (sms-verification: SMS Verification (via Email))
+[2026-01-22T11:35:18.099Z] [Registry] ✓ Loaded startAction.js (start: Start Automation Session)
+[2026-01-22T11:35:18.100Z] [Registry] ✓ Loaded twoFactorAuthAction.js (2fa-auth: 2FA Authentication)
+[2026-01-22T11:35:18.103Z] [Registry] ✓ Loaded waitAction.js (wait: Wait)
+[2026-01-22T11:35:18.103Z] [Registry] Successfully loaded 18 actions
+[2026-01-22T11:35:18.107Z] cdp-automation server running at http://localhost:3001 (argv:none, env.PORT:none)
+[2026-01-22T11:43:41.148Z] [DataSourceManager] Loaded 3 data sources
+[2026-01-22T11:43:41.149Z] [Server] Data Source Manager initialized
+[2026-01-22T11:43:41.150Z] [Registry] Scanning D:\ChromeDevProtocol\cdp-juice\cdp-automation\actions for action files...
+[2026-01-22T11:43:41.153Z] [Registry] ✓ Loaded clickAction.js (click: Click Element)
+[2026-01-22T11:43:41.154Z] [Registry] ✓ Loaded conditionalAction.js (conditional: If/Else Condition)
+[2026-01-22T11:43:41.156Z] [Registry] ✓ Loaded emailWaitAction.js (email-wait: Wait for Email)
+[2026-01-22T11:43:41.158Z] [Registry] ✓ Loaded extractTextAction.js (extract-text: Extract Text)
+[2026-01-22T11:43:41.159Z] [Registry] ✓ Loaded fillInputAction.js (fillInput: Fill Input)
+[2026-01-22T11:43:41.161Z] [Registry] ✓ Loaded forEachDataAction.js (forEachData: For Each Data Row)
+[2026-01-22T11:43:41.162Z] [Registry] ✓ Loaded getDataAction.js (get-data: Get Data)
+[2026-01-22T11:43:41.163Z] [Registry] ✓ Loaded includeWorkflowAction.js (include-workflow: Include Workflow File)
+[2026-01-22T11:43:41.164Z] [Registry] ✓ Loaded mouseMoveAction.js (mouse-move: Mouse Move / Hover)
+[2026-01-22T11:43:41.167Z] [Registry] ✓ Loaded mutateDomAction.js (mutateDom: Mutate DOM Element)
+[2026-01-22T11:43:41.168Z] [Registry] ✓ Loaded navigateAction.js (navigate: Navigate)
+[2026-01-22T11:43:41.170Z] [Registry] ✓ Loaded queryDataAction.js (queryData: Query Data Source)
+[2026-01-22T11:43:41.171Z] [Registry] ✓ Loaded resizeBrowserAction.js (resize-browser: Resize Browser)
+[2026-01-22T11:43:41.172Z] [Registry] ✓ Loaded setDataAction.js (set-data: Set Data)
+[2026-01-22T11:43:41.173Z] [Registry] ✓ Loaded smsVerificationAction.js (sms-verification: SMS Verification (via Email))
+[2026-01-22T11:43:41.174Z] [Registry] ✓ Loaded startAction.js (start: Start Automation Session)
+[2026-01-22T11:43:41.176Z] [Registry] ✓ Loaded twoFactorAuthAction.js (2fa-auth: 2FA Authentication)
+[2026-01-22T11:43:41.177Z] [Registry] ✓ Loaded waitAction.js (wait: Wait)
+[2026-01-22T11:43:41.178Z] [Registry] Successfully loaded 18 actions
+[2026-01-22T11:43:41.182Z] cdp-automation server running at http://localhost:3001 (argv:none, env.PORT:none)
+[2026-01-22T11:43:57.246Z] [DataSourceManager] Loaded 3 data sources
+[2026-01-22T11:43:57.247Z] [Server] Data Source Manager initialized
+[2026-01-22T11:43:57.248Z] [Registry] Scanning D:\ChromeDevProtocol\cdp-juice\cdp-automation\actions for action files...
+[2026-01-22T11:43:57.250Z] [Registry] ✓ Loaded clickAction.js (click: Click Element)
+[2026-01-22T11:43:57.251Z] [Registry] ✓ Loaded conditionalAction.js (conditional: If/Else Condition)
+[2026-01-22T11:43:57.254Z] [Registry] ✓ Loaded emailWaitAction.js (email-wait: Wait for Email)
+[2026-01-22T11:43:57.255Z] [Registry] ✓ Loaded extractTextAction.js (extract-text: Extract Text)
+[2026-01-22T11:43:57.257Z] [Registry] ✓ Loaded fillInputAction.js (fillInput: Fill Input)
+[2026-01-22T11:43:57.258Z] [Registry] ✓ Loaded forEachDataAction.js (forEachData: For Each Data Row)
+[2026-01-22T11:43:57.261Z] [Registry] ✓ Loaded getDataAction.js (get-data: Get Data)
+[2026-01-22T11:43:57.263Z] [Registry] ✓ Loaded includeWorkflowAction.js (include-workflow: Include Workflow File)
+[2026-01-22T11:43:57.264Z] [Registry] ✓ Loaded mouseMoveAction.js (mouse-move: Mouse Move / Hover)
+[2026-01-22T11:43:57.266Z] [Registry] ✓ Loaded mutateDomAction.js (mutateDom: Mutate DOM Element)
+[2026-01-22T11:43:57.268Z] [Registry] ✓ Loaded navigateAction.js (navigate: Navigate)
+[2026-01-22T11:43:57.269Z] [Registry] ✓ Loaded queryDataAction.js (queryData: Query Data Source)
+[2026-01-22T11:43:57.271Z] [Registry] ✓ Loaded resizeBrowserAction.js (resize-browser: Resize Browser)
+[2026-01-22T11:43:57.272Z] [Registry] ✓ Loaded setDataAction.js (set-data: Set Data)
+[2026-01-22T11:43:57.274Z] [Registry] ✓ Loaded smsVerificationAction.js (sms-verification: SMS Verification (via Email))
+[2026-01-22T11:43:57.276Z] [Registry] ✓ Loaded startAction.js (start: Start Automation Session)
+[2026-01-22T11:43:57.278Z] [Registry] ✓ Loaded twoFactorAuthAction.js (2fa-auth: 2FA Authentication)
+[2026-01-22T11:43:57.279Z] [Registry] ✓ Loaded waitAction.js (wait: Wait)
+[2026-01-22T11:43:57.280Z] [Registry] Successfully loaded 18 actions
+[2026-01-22T11:43:57.285Z] cdp-automation server running at http://localhost:3001 (argv:none, env.PORT:none)

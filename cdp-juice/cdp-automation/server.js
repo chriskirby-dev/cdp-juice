@@ -519,6 +519,142 @@ app.post("/api/datasources/:name/sqlite/drop-column", async (req, res) => {
     }
 });
 
+// List all tables in a SQLite database
+app.get("/api/datasources/:name/sqlite/tables", async (req, res) => {
+    try {
+        const connection = await dataSourceManager.connect(req.params.name);
+        if (!connection) {
+            return res.status(400).json({ error: "Data source not found or not available" });
+        }
+
+        const result = await connection.listTables();
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Get table schema/structure
+app.get("/api/datasources/:name/sqlite/tables/:tableName/schema", async (req, res) => {
+    try {
+        const connection = await dataSourceManager.connect(req.params.name);
+        if (!connection) {
+            return res.status(400).json({ error: "Data source not found or not available" });
+        }
+
+        const result = await connection.getTableSchema(req.params.tableName);
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Get table data with optional pagination
+app.get("/api/datasources/:name/sqlite/tables/:tableName/data", async (req, res) => {
+    try {
+        const { limit = 100, offset = 0 } = req.query;
+        const connection = await dataSourceManager.connect(req.params.name);
+        if (!connection) {
+            return res.status(400).json({ error: "Data source not found or not available" });
+        }
+
+        const tableName = req.params.tableName;
+        const sql = `SELECT * FROM ${tableName} LIMIT ? OFFSET ?`;
+        const result = await connection.query(sql, [parseInt(limit), parseInt(offset)]);
+
+        // Also get total count
+        const countResult = await connection.getRowCount(tableName);
+
+        res.json({
+            ...result,
+            totalCount: countResult,
+            limit: parseInt(limit),
+            offset: parseInt(offset)
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Insert row into table
+app.post("/api/datasources/:name/sqlite/tables/:tableName/rows", async (req, res) => {
+    try {
+        const { data } = req.body;
+        if (!data || typeof data !== "object") {
+            return res.status(400).json({ error: "data object is required" });
+        }
+
+        const connection = await dataSourceManager.connect(req.params.name);
+        if (!connection) {
+            return res.status(400).json({ error: "Data source not found or not available" });
+        }
+
+        const tableName = req.params.tableName;
+        const columns = Object.keys(data);
+        const values = Object.values(data);
+        const placeholders = columns.map(() => "?").join(", ");
+
+        const sql = `INSERT INTO ${tableName} (${columns.join(", ")}) VALUES (${placeholders})`;
+        const result = await connection.execute(sql, values);
+
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Update row in table
+app.put("/api/datasources/:name/sqlite/tables/:tableName/rows/:rowId", async (req, res) => {
+    try {
+        const { data, idColumn = "id" } = req.body;
+        if (!data || typeof data !== "object") {
+            return res.status(400).json({ error: "data object is required" });
+        }
+
+        const connection = await dataSourceManager.connect(req.params.name);
+        if (!connection) {
+            return res.status(400).json({ error: "Data source not found or not available" });
+        }
+
+        const tableName = req.params.tableName;
+        const rowId = req.params.rowId;
+
+        const updates = Object.entries(data)
+            .map(([key]) => `${key} = ?`)
+            .join(", ");
+        const values = [...Object.values(data), rowId];
+
+        const sql = `UPDATE ${tableName} SET ${updates} WHERE ${idColumn} = ?`;
+        const result = await connection.execute(sql, values);
+
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Delete row from table
+app.delete("/api/datasources/:name/sqlite/tables/:tableName/rows/:rowId", async (req, res) => {
+    try {
+        const { idColumn = "id" } = req.query;
+
+        const connection = await dataSourceManager.connect(req.params.name);
+        if (!connection) {
+            return res.status(400).json({ error: "Data source not found or not available" });
+        }
+
+        const tableName = req.params.tableName;
+        const rowId = req.params.rowId;
+
+        const sql = `DELETE FROM ${tableName} WHERE ${idColumn} = ?`;
+        const result = await connection.execute(sql, [rowId]);
+
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 app.get("/api/datasources/:name/triggers", async (req, res) => {
     try {
         const ds = dataSourceManager.get(req.params.name);

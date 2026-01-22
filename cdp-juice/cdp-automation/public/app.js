@@ -2479,11 +2479,92 @@
             </div>
             `
                     : `
-            <div id="querySection" style="margin-top: 16px; border-top: 1px solid #eee; padding-top: 16px;">
-                <h4>Test Query</h4>
-                <textarea id="testQuery" placeholder="Enter SQL query" style="width: 100%; height: 100px; padding: 8px; border: 1px solid #ccc; border-radius: 3px; font-family: monospace;"></textarea>
-                <button id="runQuery" style="margin-top: 8px; padding: 8px 16px; background: #1976d2; color: white; border: none; border-radius: 3px; cursor: pointer;">Run Query</button>
-                <div id="queryResults" style="margin-top: 16px;"></div>
+            <div id="sqliteManagement" style="margin-top: 16px;">
+                <!-- Table Management Section -->
+                <div style="border: 1px solid #4caf50; border-radius: 4px; padding: 12px; background: #f1f8f4; margin-bottom: 16px;">
+                    <h4 style="margin: 0 0 12px 0; color: #2e7d32;">Create New Table</h4>
+                    <div style="display: grid; gap: 8px;">
+                        <input id="newTableName" type="text" placeholder="Table name" style="padding: 8px; border: 1px solid #ccc; border-radius: 3px;" />
+                        <div id="columnsContainer">
+                            <div class="column-def" style="display: grid; grid-template-columns: 2fr 2fr 1fr auto auto auto; gap: 4px; margin-bottom: 4px;">
+                                <input type="text" placeholder="Column name" class="col-name" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px;" />
+                                <select class="col-type" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px;">
+                                    <option value="TEXT">TEXT</option>
+                                    <option value="INTEGER">INTEGER</option>
+                                    <option value="REAL">REAL</option>
+                                    <option value="BLOB">BLOB</option>
+                                </select>
+                                <input type="text" placeholder="Default" class="col-default" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px; font-size: 12px;" />
+                                <label style="display: flex; align-items: center; gap: 2px; font-size: 12px;"><input type="checkbox" class="col-primary" />PK</label>
+                                <label style="display: flex; align-items: center; gap: 2px; font-size: 12px;"><input type="checkbox" class="col-notnull" />NOT NULL</label>
+                                <button class="remove-column" style="padding: 4px 8px; background: #f44336; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 12px; display: none;">×</button>
+                            </div>
+                        </div>
+                        <button id="addColumnDef" style="padding: 6px 12px; background: #1976d2; color: white; border: none; border-radius: 3px; cursor: pointer; width: fit-content;">+ Add Column</button>
+                        <button id="createTableBtn" style="padding: 8px 16px; background: #2e7d32; color: white; border: none; border-radius: 3px; cursor: pointer; width: fit-content;">Create Table</button>
+                    </div>
+                    <div id="createTableResults" style="margin-top: 8px;"></div>
+                </div>
+
+                <!-- Tables List -->
+                <div style="border: 1px solid #2196f3; border-radius: 4px; padding: 12px; background: #f1f7fc; margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h4 style="margin: 0; color: #1565c0;">Tables</h4>
+                        <button id="refreshTables" style="padding: 6px 12px; background: #1976d2; color: white; border: none; border-radius: 3px; cursor: pointer;">Refresh</button>
+                    </div>
+                    <div id="tablesList" style="min-height: 50px;">Loading...</div>
+                </div>
+
+                <!-- Selected Table Details -->
+                <div id="tableDetails" style="display: none; border: 1px solid #ff9800; border-radius: 4px; padding: 12px; background: #fff3e0; margin-bottom: 16px;">
+                    <h4 style="margin: 0 0 12px 0; color: #e65100;">Table: <span id="selectedTableName"></span></h4>
+                    
+                    <!-- Table Schema -->
+                    <div style="margin-bottom: 16px;">
+                        <h5 style="margin: 0 0 8px 0;">Schema</h5>
+                        <div id="tableSchema" style="background: white; padding: 8px; border-radius: 3px; font-family: monospace; font-size: 12px;"></div>
+                    </div>
+
+                    <!-- Add Column Form -->
+                    <div style="margin-bottom: 16px; border-top: 1px solid #ffb74d; padding-top: 12px;">
+                        <h5 style="margin: 0 0 8px 0;">Add Column</h5>
+                        <div style="display: grid; grid-template-columns: 2fr 2fr 1fr auto auto; gap: 4px; align-items: end;">
+                            <input id="addColName" type="text" placeholder="Column name" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px;" />
+                            <select id="addColType" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px;">
+                                <option value="TEXT">TEXT</option>
+                                <option value="INTEGER">INTEGER</option>
+                                <option value="REAL">REAL</option>
+                                <option value="BLOB">BLOB</option>
+                            </select>
+                            <input id="addColDefault" type="text" placeholder="Default" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px; font-size: 12px;" />
+                            <label style="display: flex; align-items: center; gap: 2px; font-size: 12px;"><input type="checkbox" id="addColNotNull" />NOT NULL</label>
+                            <button id="addColumnBtn" style="padding: 6px 12px; background: #ff9800; color: white; border: none; border-radius: 3px; cursor: pointer;">Add</button>
+                        </div>
+                        <div id="addColumnResults" style="margin-top: 8px;"></div>
+                    </div>
+
+                    <!-- Table Data -->
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <h5 style="margin: 0;">Data</h5>
+                            <div style="display: flex; gap: 8px;">
+                                <button id="addRowBtn" style="padding: 4px 12px; background: #4caf50; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 12px;">+ Add Row</button>
+                                <button id="refreshData" style="padding: 4px 12px; background: #2196f3; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 12px;">Refresh</button>
+                            </div>
+                        </div>
+                        <div id="tableData" style="background: white; padding: 8px; border-radius: 3px; max-height: 400px; overflow: auto;"></div>
+                        <div id="dataPagination" style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px;"></div>
+                    </div>
+                </div>
+
+                <!-- Test Query Section -->
+                <div style="border: 1px solid #9c27b0; border-radius: 4px; padding: 12px; background: #f3e5f5;">
+                    <h4 style="margin: 0 0 12px 0; color: #7b1fa2;">Test Query</h4>
+                    <textarea id="testQuery" placeholder="Enter SQL query" style="width: 100%; height: 100px; padding: 8px; border: 1px solid #ccc; border-radius: 3px; font-family: monospace;"></textarea>
+                    <button id="runQuery" style="margin-top: 8px; padding: 8px 16px; background: #9c27b0; color: white; border: none; border-radius: 3px; cursor: pointer;">Run Query</button>
+                    <div id="queryResults" style="margin-top: 16px;"></div>
+                </div>
+            </div>
             `
             }
             </div>
@@ -2520,11 +2601,14 @@
             // Add usage examples box
             addUsageExamples();
         } else {
-            // SQL sources have Test Query section
+            // SQL sources have Test Query section and table management
             const runQueryBtn = document.getElementById("runQuery");
             if (runQueryBtn) {
                 runQueryBtn.addEventListener("click", runTestQuery);
             }
+
+            // Initialize SQLite management
+            initializeSQLiteManagement();
 
             // Add usage examples box
             addUsageExamples();
@@ -2921,6 +3005,554 @@
 }</pre>
             </div>
         `;
+    }
+
+    async function deleteDataSource(name) {
+        try {
+            const response = await fetch(`/api/datasources/${name}`, { method: "DELETE" });
+            const result = await response.json();
+            if (result.success) {
+                await loadDataSources();
+                selectedDataSource = null;
+                renderDataSourceEditor();
+                saveState();
+            } else {
+                alert(`Delete failed: ${result.error || "Unknown error"}`);
+            }
+        } catch (err) {
+            alert(`Delete failed: ${err.message}`);
+        }
+    }
+
+    // SQLite Management Functions
+    let currentTable = null;
+    let currentOffset = 0;
+    const PAGE_SIZE = 50;
+
+    async function initializeSQLiteManagement() {
+        // Set up table creation
+        const addColumnDefBtn = document.getElementById("addColumnDef");
+        if (addColumnDefBtn) {
+            addColumnDefBtn.addEventListener("click", () => {
+                const container = document.getElementById("columnsContainer");
+                const newCol = document.createElement("div");
+                newCol.className = "column-def";
+                newCol.style.cssText =
+                    "display: grid; grid-template-columns: 2fr 2fr 1fr auto auto auto; gap: 4px; margin-bottom: 4px;";
+                newCol.innerHTML = `
+                    <input type="text" placeholder="Column name" class="col-name" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px;" />
+                    <select class="col-type" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px;">
+                        <option value="TEXT">TEXT</option>
+                        <option value="INTEGER">INTEGER</option>
+                        <option value="REAL">REAL</option>
+                        <option value="BLOB">BLOB</option>
+                    </select>
+                    <input type="text" placeholder="Default" class="col-default" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px; font-size: 12px;" />
+                    <label style="display: flex; align-items: center; gap: 2px; font-size: 12px;"><input type="checkbox" class="col-primary" />PK</label>
+                    <label style="display: flex; align-items: center; gap: 2px; font-size: 12px;"><input type="checkbox" class="col-notnull" />NOT NULL</label>
+                    <button class="remove-column" style="padding: 4px 8px; background: #f44336; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 12px;">×</button>
+                `;
+                container.appendChild(newCol);
+                newCol.querySelector(".remove-column").addEventListener("click", () => newCol.remove());
+                updateRemoveButtons();
+            });
+        }
+
+        const createTableBtn = document.getElementById("createTableBtn");
+        if (createTableBtn) {
+            createTableBtn.addEventListener("click", createTable);
+        }
+
+        const refreshTablesBtn = document.getElementById("refreshTables");
+        if (refreshTablesBtn) {
+            refreshTablesBtn.addEventListener("click", loadTables);
+        }
+
+        const addColumnBtn = document.getElementById("addColumnBtn");
+        if (addColumnBtn) {
+            addColumnBtn.addEventListener("click", addColumnToTable);
+        }
+
+        const refreshDataBtn = document.getElementById("refreshData");
+        if (refreshDataBtn) {
+            refreshDataBtn.addEventListener("click", () => loadTableData(currentTable));
+        }
+
+        const addRowBtn = document.getElementById("addRowBtn");
+        if (addRowBtn) {
+            addRowBtn.addEventListener("click", showAddRowForm);
+        }
+
+        // Load tables
+        loadTables();
+    }
+
+    function updateRemoveButtons() {
+        const columns = document.querySelectorAll(".column-def");
+        columns.forEach((col, idx) => {
+            const removeBtn = col.querySelector(".remove-column");
+            if (removeBtn) {
+                removeBtn.style.display = columns.length > 1 ? "block" : "none";
+            }
+        });
+    }
+
+    async function createTable() {
+        const tableName = document.getElementById("newTableName").value.trim();
+        const resultsEl = document.getElementById("createTableResults");
+
+        if (!tableName) {
+            resultsEl.innerHTML =
+                '<div style="padding: 8px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 3px; font-size: 14px;">⚠️ Please enter a table name</div>';
+            return;
+        }
+
+        const columnDefs = Array.from(document.querySelectorAll(".column-def"))
+            .map((col) => {
+                const name = col.querySelector(".col-name").value.trim();
+                const type = col.querySelector(".col-type").value;
+                const defaultVal = col.querySelector(".col-default").value.trim();
+                const primary = col.querySelector(".col-primary").checked;
+                const notNull = col.querySelector(".col-notnull").checked;
+
+                if (!name) return null;
+
+                return {
+                    name,
+                    type,
+                    default: defaultVal || undefined,
+                    primary,
+                    notNull
+                };
+            })
+            .filter((col) => col !== null);
+
+        if (columnDefs.length === 0) {
+            resultsEl.innerHTML =
+                '<div style="padding: 8px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 3px; font-size: 14px;">⚠️ Please add at least one column</div>';
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/datasources/${selectedDataSource.name}/sqlite/create-table`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ table: tableName, columns: columnDefs, ifNotExists: true })
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                resultsEl.innerHTML =
+                    '<div style="padding: 8px; background: #d4edda; border: 1px solid #c3e6cb; border-radius: 3px; font-size: 14px;">✅ Table created successfully</div>';
+                document.getElementById("newTableName").value = "";
+                document.getElementById("columnsContainer").innerHTML = `
+                    <div class="column-def" style="display: grid; grid-template-columns: 2fr 2fr 1fr auto auto auto; gap: 4px; margin-bottom: 4px;">
+                        <input type="text" placeholder="Column name" class="col-name" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px;" />
+                        <select class="col-type" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px;">
+                            <option value="TEXT">TEXT</option>
+                            <option value="INTEGER">INTEGER</option>
+                            <option value="REAL">REAL</option>
+                            <option value="BLOB">BLOB</option>
+                        </select>
+                        <input type="text" placeholder="Default" class="col-default" style="padding: 6px; border: 1px solid #ccc; border-radius: 3px; font-size: 12px;" />
+                        <label style="display: flex; align-items: center; gap: 2px; font-size: 12px;"><input type="checkbox" class="col-primary" />PK</label>
+                        <label style="display: flex; align-items: center; gap: 2px; font-size: 12px;"><input type="checkbox" class="col-notnull" />NOT NULL</label>
+                        <button class="remove-column" style="padding: 4px 8px; background: #f44336; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 12px; display: none;">×</button>
+                    </div>
+                `;
+                loadTables();
+                setTimeout(() => {
+                    resultsEl.innerHTML = "";
+                }, 3000);
+            } else {
+                resultsEl.innerHTML = `<div style="padding: 8px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 3px; font-size: 14px;">❌ ${result.error}</div>`;
+            }
+        } catch (err) {
+            resultsEl.innerHTML = `<div style="padding: 8px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 3px; font-size: 14px;">❌ ${err.message}</div>`;
+        }
+    }
+
+    async function loadTables() {
+        const listEl = document.getElementById("tablesList");
+        if (!listEl) return;
+
+        try {
+            listEl.innerHTML = "Loading...";
+            const response = await fetch(`/api/datasources/${selectedDataSource.name}/sqlite/tables`);
+            const result = await response.json();
+
+            if (result.success && result.rows && result.rows.length > 0) {
+                listEl.innerHTML = result.rows
+                    .map(
+                        (row) => `
+                    <div class="table-item" data-name="${row.name}" style="padding: 8px; border: 1px solid #2196f3; margin-bottom: 4px; border-radius: 3px; cursor: pointer; background: white; transition: background 0.2s;" onmouseover="this.style.background='#e3f2fd'" onmouseout="this.style.background='white'">
+                        📋 ${row.name}
+                    </div>
+                `
+                    )
+                    .join("");
+
+                document.querySelectorAll(".table-item").forEach((item) => {
+                    item.addEventListener("click", () => selectTable(item.dataset.name));
+                });
+            } else {
+                listEl.innerHTML =
+                    '<p style="color: #999; font-size: 13px; text-align: center; padding: 20px;">No tables found. Create one above.</p>';
+            }
+        } catch (err) {
+            listEl.innerHTML = `<div style="padding: 8px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 3px; font-size: 13px;">❌ ${err.message}</div>`;
+        }
+    }
+
+    async function selectTable(tableName) {
+        currentTable = tableName;
+        currentOffset = 0;
+
+        document.getElementById("selectedTableName").textContent = tableName;
+        document.getElementById("tableDetails").style.display = "block";
+
+        // Load schema
+        await loadTableSchema(tableName);
+
+        // Load data
+        await loadTableData(tableName);
+    }
+
+    async function loadTableSchema(tableName) {
+        const schemaEl = document.getElementById("tableSchema");
+        if (!schemaEl) return;
+
+        try {
+            const response = await fetch(
+                `/api/datasources/${selectedDataSource.name}/sqlite/tables/${tableName}/schema`
+            );
+            const result = await response.json();
+
+            if (result.success && result.rows) {
+                const schemaHtml = `
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f5f5f5;">
+                                <th style="padding: 4px; text-align: left; border-bottom: 2px solid #ddd;">Column</th>
+                                <th style="padding: 4px; text-align: left; border-bottom: 2px solid #ddd;">Type</th>
+                                <th style="padding: 4px; text-align: left; border-bottom: 2px solid #ddd;">Not Null</th>
+                                <th style="padding: 4px; text-align: left; border-bottom: 2px solid #ddd;">Default</th>
+                                <th style="padding: 4px; text-align: left; border-bottom: 2px solid #ddd;">PK</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${result.rows
+                                .map(
+                                    (col) => `
+                                <tr>
+                                    <td style="padding: 4px; border-bottom: 1px solid #eee;"><strong>${col.name}</strong></td>
+                                    <td style="padding: 4px; border-bottom: 1px solid #eee;">${col.type}</td>
+                                    <td style="padding: 4px; border-bottom: 1px solid #eee;">${col.notnull ? "✓" : ""}</td>
+                                    <td style="padding: 4px; border-bottom: 1px solid #eee;">${col.dflt_value || ""}</td>
+                                    <td style="padding: 4px; border-bottom: 1px solid #eee;">${col.pk ? "✓" : ""}</td>
+                                </tr>
+                            `
+                                )
+                                .join("")}
+                        </tbody>
+                    </table>
+                `;
+                schemaEl.innerHTML = schemaHtml;
+            }
+        } catch (err) {
+            schemaEl.innerHTML = `<div style="color: #f44336;">Error: ${err.message}</div>`;
+        }
+    }
+
+    async function loadTableData(tableName, offset = 0) {
+        const dataEl = document.getElementById("tableData");
+        const paginationEl = document.getElementById("dataPagination");
+        if (!dataEl) return;
+
+        try {
+            dataEl.innerHTML = "Loading...";
+            const response = await fetch(
+                `/api/datasources/${selectedDataSource.name}/sqlite/tables/${tableName}/data?limit=${PAGE_SIZE}&offset=${offset}`
+            );
+            const result = await response.json();
+
+            if (result.success && result.rows && result.rows.length > 0) {
+                const columns = Object.keys(result.rows[0]);
+                const tableHtml = `
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                        <thead>
+                            <tr style="background: #f5f5f5;">
+                                ${columns.map((col) => `<th style="padding: 6px; text-align: left; border-bottom: 2px solid #ddd; white-space: nowrap;">${col}</th>`).join("")}
+                                <th style="padding: 6px; text-align: center; border-bottom: 2px solid #ddd;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${result.rows
+                                .map(
+                                    (row, idx) => `
+                                <tr style="border-bottom: 1px solid #eee;" data-row-index="${idx}">
+                                    ${columns.map((col) => `<td style="padding: 6px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${row[col]}">${row[col]}</td>`).join("")}
+                                    <td style="padding: 6px; text-align: center;">
+                                        <button class="edit-row" data-row='${JSON.stringify(row).replace(/'/g, "&apos;")}' style="padding: 2px 6px; background: #2196f3; color: white; border: none; border-radius: 2px; cursor: pointer; font-size: 11px; margin-right: 4px;">Edit</button>
+                                        <button class="delete-row" data-row-id="${row[columns[0]]}" style="padding: 2px 6px; background: #f44336; color: white; border: none; border-radius: 2px; cursor: pointer; font-size: 11px;">Delete</button>
+                                    </td>
+                                </tr>
+                            `
+                                )
+                                .join("")}
+                        </tbody>
+                    </table>
+                `;
+                dataEl.innerHTML = tableHtml;
+
+                // Add event listeners
+                document.querySelectorAll(".edit-row").forEach((btn) => {
+                    btn.addEventListener("click", () => editRow(JSON.parse(btn.dataset.row.replace(/&apos;/g, "'"))));
+                });
+
+                document.querySelectorAll(".delete-row").forEach((btn) => {
+                    btn.addEventListener("click", () => deleteRow(btn.dataset.rowId));
+                });
+
+                // Pagination
+                const totalPages = Math.ceil(result.totalCount / PAGE_SIZE);
+                const currentPage = Math.floor(offset / PAGE_SIZE) + 1;
+                paginationEl.innerHTML = `
+                    <div>Showing ${offset + 1}-${Math.min(offset + PAGE_SIZE, result.totalCount)} of ${result.totalCount} rows</div>
+                    <div style="display: flex; gap: 8px;">
+                        <button ${currentPage === 1 ? "disabled" : ""} onclick="loadTableData('${tableName}', ${offset - PAGE_SIZE})" style="padding: 4px 8px; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; background: white;">Previous</button>
+                        <span style="padding: 4px 8px;">Page ${currentPage} of ${totalPages}</span>
+                        <button ${currentPage === totalPages ? "disabled" : ""} onclick="loadTableData('${tableName}', ${offset + PAGE_SIZE})" style="padding: 4px 8px; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; background: white;">Next</button>
+                    </div>
+                `;
+                currentOffset = offset;
+            } else {
+                dataEl.innerHTML = '<p style="color: #999; text-align: center; padding: 20px;">No data found</p>';
+                paginationEl.innerHTML = "";
+            }
+        } catch (err) {
+            dataEl.innerHTML = `<div style="color: #f44336; padding: 8px;">Error: ${err.message}</div>`;
+        }
+    }
+
+    // Make loadTableData globally accessible for pagination buttons
+    window.loadTableData = loadTableData;
+
+    async function addColumnToTable() {
+        const colName = document.getElementById("addColName").value.trim();
+        const colType = document.getElementById("addColType").value;
+        const colDefault = document.getElementById("addColDefault").value.trim();
+        const colNotNull = document.getElementById("addColNotNull").checked;
+        const resultsEl = document.getElementById("addColumnResults");
+
+        if (!colName) {
+            resultsEl.innerHTML =
+                '<div style="padding: 6px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 3px; font-size: 13px;">⚠️ Please enter column name</div>';
+            return;
+        }
+
+        try {
+            const column = {
+                name: colName,
+                type: colType,
+                notNull: colNotNull,
+                default: colDefault || undefined
+            };
+
+            const response = await fetch(`/api/datasources/${selectedDataSource.name}/sqlite/add-column`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ table: currentTable, column })
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                resultsEl.innerHTML =
+                    '<div style="padding: 6px; background: #d4edda; border: 1px solid #c3e6cb; border-radius: 3px; font-size: 13px;">✅ Column added</div>';
+                document.getElementById("addColName").value = "";
+                document.getElementById("addColDefault").value = "";
+                document.getElementById("addColNotNull").checked = false;
+                await loadTableSchema(currentTable);
+                await loadTableData(currentTable);
+                setTimeout(() => {
+                    resultsEl.innerHTML = "";
+                }, 3000);
+            } else {
+                resultsEl.innerHTML = `<div style="padding: 6px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 3px; font-size: 13px;">❌ ${result.error}</div>`;
+            }
+        } catch (err) {
+            resultsEl.innerHTML = `<div style="padding: 6px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 3px; font-size: 13px;">❌ ${err.message}</div>`;
+        }
+    }
+
+    function showAddRowForm() {
+        // Get schema first
+        fetch(`/api/datasources/${selectedDataSource.name}/sqlite/tables/${currentTable}/schema`)
+            .then((res) => res.json())
+            .then((result) => {
+                if (result.success && result.rows) {
+                    const columns = result.rows;
+                    const formHtml = `
+                        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;" id="addRowModal">
+                            <div style="background: white; padding: 20px; border-radius: 8px; max-width: 500px; width: 90%; max-height: 80vh; overflow: auto;">
+                                <h4 style="margin: 0 0 16px 0;">Add Row to ${currentTable}</h4>
+                                <div id="addRowForm">
+                                    ${columns
+                                        .filter((col) => !col.pk)
+                                        .map(
+                                            (col) => `
+                                        <div style="margin-bottom: 12px;">
+                                            <label style="display: block; font-size: 13px; margin-bottom: 4px; font-weight: bold;">${col.name} ${col.notnull ? "*" : ""}</label>
+                                            <input type="text" data-column="${col.name}" data-type="${col.type}" placeholder="${col.dflt_value || ""}" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 3px;" />
+                                            <div style="font-size: 11px; color: #666;">Type: ${col.type}</div>
+                                        </div>
+                                    `
+                                        )
+                                        .join("")}
+                                </div>
+                                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px;">
+                                    <button onclick="document.getElementById('addRowModal').remove()" style="padding: 8px 16px; background: #6c757d; color: white; border: none; border-radius: 3px; cursor: pointer;">Cancel</button>
+                                    <button id="submitAddRow" style="padding: 8px 16px; background: #4caf50; color: white; border: none; border-radius: 3px; cursor: pointer;">Add Row</button>
+                                </div>
+                                <div id="addRowModalResults" style="margin-top: 8px;"></div>
+                            </div>
+                        </div>
+                    `;
+                    document.body.insertAdjacentHTML("beforeend", formHtml);
+
+                    document.getElementById("submitAddRow").addEventListener("click", async () => {
+                        const inputs = document.querySelectorAll("#addRowForm input");
+                        const data = {};
+                        inputs.forEach((input) => {
+                            if (input.value) {
+                                data[input.dataset.column] = input.value;
+                            }
+                        });
+
+                        try {
+                            const response = await fetch(
+                                `/api/datasources/${selectedDataSource.name}/sqlite/tables/${currentTable}/rows`,
+                                {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({ data })
+                                }
+                            );
+                            const result = await response.json();
+
+                            if (result.success) {
+                                document.getElementById("addRowModal").remove();
+                                await loadTableData(currentTable, currentOffset);
+                            } else {
+                                document.getElementById("addRowModalResults").innerHTML =
+                                    `<div style="padding: 6px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 3px; font-size: 13px;">❌ ${result.error}</div>`;
+                            }
+                        } catch (err) {
+                            document.getElementById("addRowModalResults").innerHTML =
+                                `<div style="padding: 6px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 3px; font-size: 13px;">❌ ${err.message}</div>`;
+                        }
+                    });
+                }
+            });
+    }
+
+    function editRow(rowData) {
+        // Get schema first
+        fetch(`/api/datasources/${selectedDataSource.name}/sqlite/tables/${currentTable}/schema`)
+            .then((res) => res.json())
+            .then((result) => {
+                if (result.success && result.rows) {
+                    const columns = result.rows;
+                    const pkColumn = columns.find((col) => col.pk);
+                    const formHtml = `
+                        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;" id="editRowModal">
+                            <div style="background: white; padding: 20px; border-radius: 8px; max-width: 500px; width: 90%; max-height: 80vh; overflow: auto;">
+                                <h4 style="margin: 0 0 16px 0;">Edit Row</h4>
+                                <div id="editRowForm">
+                                    ${columns
+                                        .map(
+                                            (col) => `
+                                        <div style="margin-bottom: 12px;">
+                                            <label style="display: block; font-size: 13px; margin-bottom: 4px; font-weight: bold;">${col.name} ${col.pk ? "(PK)" : ""}</label>
+                                            <input type="text" data-column="${col.name}" value="${rowData[col.name] || ""}" ${col.pk ? "disabled" : ""} style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 3px; ${col.pk ? "background: #f5f5f5;" : ""}" />
+                                        </div>
+                                    `
+                                        )
+                                        .join("")}
+                                </div>
+                                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px;">
+                                    <button onclick="document.getElementById('editRowModal').remove()" style="padding: 8px 16px; background: #6c757d; color: white; border: none; border-radius: 3px; cursor: pointer;">Cancel</button>
+                                    <button id="submitEditRow" style="padding: 8px 16px; background: #2196f3; color: white; border: none; border-radius: 3px; cursor: pointer;">Update</button>
+                                </div>
+                                <div id="editRowModalResults" style="margin-top: 8px;"></div>
+                            </div>
+                        </div>
+                    `;
+                    document.body.insertAdjacentHTML("beforeend", formHtml);
+
+                    document.getElementById("submitEditRow").addEventListener("click", async () => {
+                        const inputs = document.querySelectorAll("#editRowForm input:not([disabled])");
+                        const data = {};
+                        inputs.forEach((input) => {
+                            data[input.dataset.column] = input.value;
+                        });
+
+                        const rowId = rowData[pkColumn.name];
+
+                        try {
+                            const response = await fetch(
+                                `/api/datasources/${selectedDataSource.name}/sqlite/tables/${currentTable}/rows/${rowId}`,
+                                {
+                                    method: "PUT",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({ data, idColumn: pkColumn.name })
+                                }
+                            );
+                            const result = await response.json();
+
+                            if (result.success) {
+                                document.getElementById("editRowModal").remove();
+                                await loadTableData(currentTable, currentOffset);
+                            } else {
+                                document.getElementById("editRowModalResults").innerHTML =
+                                    `<div style="padding: 6px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 3px; font-size: 13px;">❌ ${result.error}</div>`;
+                            }
+                        } catch (err) {
+                            document.getElementById("editRowModalResults").innerHTML =
+                                `<div style="padding: 6px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 3px; font-size: 13px;">❌ ${err.message}</div>`;
+                        }
+                    });
+                }
+            });
+    }
+
+    async function deleteRow(rowId) {
+        if (!confirm("Delete this row?")) return;
+
+        // Get schema to find PK column
+        const schemaRes = await fetch(
+            `/api/datasources/${selectedDataSource.name}/sqlite/tables/${currentTable}/schema`
+        );
+        const schemaResult = await schemaRes.json();
+        const pkColumn = schemaResult.rows.find((col) => col.pk);
+
+        try {
+            const response = await fetch(
+                `/api/datasources/${selectedDataSource.name}/sqlite/tables/${currentTable}/rows/${rowId}?idColumn=${pkColumn.name}`,
+                {
+                    method: "DELETE"
+                }
+            );
+            const result = await response.json();
+
+            if (result.success) {
+                await loadTableData(currentTable, currentOffset);
+            } else {
+                alert(`Delete failed: ${result.error}`);
+            }
+        } catch (err) {
+            alert(`Delete failed: ${err.message}`);
+        }
     }
 
     async function deleteDataSource(name) {
