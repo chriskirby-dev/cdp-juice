@@ -456,7 +456,10 @@ app.post("/api/datasources/:name/sqlite/add-column", async (req, res) => {
         try {
             const sqliteMgr = SQLiteManager.fromConnection(connection);
             const result = sqliteMgr.addColumn(table, column);
-            const sql = `ALTER TABLE ${table} ADD COLUMN ${column.name} ${column.type}` + (column.notNull ? " NOT NULL" : "") + (column.default !== undefined ? ` DEFAULT ${column.default}` : "");
+            const sql =
+                `ALTER TABLE ${table} ADD COLUMN ${column.name} ${column.type}` +
+                (column.notNull ? " NOT NULL" : "") +
+                (column.default !== undefined ? ` DEFAULT ${column.default}` : "");
             res.json({ success: true, sql, result });
         } catch (err) {
             // Fallback to raw execute if available
@@ -499,16 +502,14 @@ app.post("/api/datasources/:name/sqlite/drop-column", async (req, res) => {
                     return res.json({ success: true, sql: trySql, result });
                 } catch (err2) {
                     return res.status(400).json({
-                        error:
-                            "DROP COLUMN not supported by this SQLite version via ALTER TABLE. The server attempted both programmatic rebuild and native DROP; manual rebuild may be required.",
+                        error: "DROP COLUMN not supported by this SQLite version via ALTER TABLE. The server attempted both programmatic rebuild and native DROP; manual rebuild may be required.",
                         hint: "Use /api/datasources/:name/query to inspect schema (PRAGMA table_info) and perform manual rebuild steps as needed.",
                         details: err2.message
                     });
                 }
             }
             return res.status(400).json({
-                error:
-                    "DROP COLUMN not supported by this SQLite connection. You must perform a table rebuild: create a new table with desired columns, copy data, drop old table, rename new table.",
+                error: "DROP COLUMN not supported by this SQLite connection. You must perform a table rebuild: create a new table with desired columns, copy data, drop old table, rename new table.",
                 hint: "Use /api/datasources/:name/query to inspect schema (PRAGMA table_info) and perform manual rebuild steps as needed.",
                 details: err.message
             });

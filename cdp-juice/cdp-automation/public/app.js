@@ -917,7 +917,7 @@
                         action: "include-workflow",
                         params: { workflowFile: filename }
                     };
-                    if (label) wrapper.label = label + ": " + (filename.replace(/\.json$/i, ""));
+                    if (label) wrapper.label = label + ": " + filename.replace(/\.json$/i, "");
                     workflow.steps.splice(insertIndex, 0, wrapper);
                     renderList();
                     setActive(insertIndex);

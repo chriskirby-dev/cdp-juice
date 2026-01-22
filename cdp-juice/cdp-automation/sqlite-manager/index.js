@@ -87,7 +87,9 @@ class SQLiteManager {
         const createSql = `CREATE TABLE ${tmpName} (${colsDef})`;
 
         // Get list of indexes to recreate later
-        const indexes = this.db.prepare(`SELECT name, sql FROM sqlite_master WHERE type='index' AND tbl_name = ?`).all(table);
+        const indexes = this.db
+            .prepare(`SELECT name, sql FROM sqlite_master WHERE type='index' AND tbl_name = ?`)
+            .all(table);
 
         const colNames = remaining.map((c) => c.name);
 

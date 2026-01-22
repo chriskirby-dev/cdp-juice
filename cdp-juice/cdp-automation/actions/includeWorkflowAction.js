@@ -6,7 +6,12 @@ class IncludeWorkflowAction extends BaseAction {
     static id = "include-workflow";
     static title = "Include Workflow File";
     static model = [
-        { name: "workflowFile", type: "string", required: true, description: "Workflow filename in workflows/ to include" },
+        {
+            name: "workflowFile",
+            type: "string",
+            required: true,
+            description: "Workflow filename in workflows/ to include"
+        },
         { name: "params", type: "object", required: false, description: "Optional params passed to included workflow" }
     ];
 
@@ -44,7 +49,12 @@ class IncludeWorkflowAction extends BaseAction {
                 const inst = new ActionClass(resolvedParams);
                 const result = await inst.run(childContext);
                 if (!result || result.success === false) {
-                    return { success: false, error: `Included workflow step failed: ${step.action}`, stepIndex: i, detail: result };
+                    return {
+                        success: false,
+                        error: `Included workflow step failed: ${step.action}`,
+                        stepIndex: i,
+                        detail: result
+                    };
                 }
             }
 

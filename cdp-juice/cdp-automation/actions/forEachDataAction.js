@@ -20,7 +20,12 @@ class ForEachDataAction extends BaseAction {
             description: "Variable name for current item"
         },
         { name: "steps", type: "array", required: true, description: "Array of action steps to execute for each row" },
-        { name: "workflowFile", type: "string", required: false, description: "Optional workflow filename to run for each item (alternative to steps)" },
+        {
+            name: "workflowFile",
+            type: "string",
+            required: false,
+            description: "Optional workflow filename to run for each item (alternative to steps)"
+        },
         {
             name: "continueOnError",
             type: "boolean",
@@ -68,7 +73,9 @@ class ForEachDataAction extends BaseAction {
                     if (fs.existsSync(wfPath)) {
                         const wf = JSON.parse(fs.readFileSync(wfPath, "utf8"));
                         workflowSteps = wf.steps || [];
-                        console.log(`[Action forEachData] Loaded ${workflowSteps.length} steps from workflow file ${this.params.workflowFile}`);
+                        console.log(
+                            `[Action forEachData] Loaded ${workflowSteps.length} steps from workflow file ${this.params.workflowFile}`
+                        );
                     } else {
                         console.warn(`[Action forEachData] Workflow file not found: ${wfPath}`);
                     }
